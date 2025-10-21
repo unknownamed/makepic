@@ -134,21 +134,47 @@ void make()
                         picx++;
                         }
                      break;
-        case UP    : 
+        case UP    : if(nowy==whereY){prxy(45,20,"You can't go there(UP)          ");gotoxy(nowx,nowy);}
+                     else{
+                        nowy=nowy-1;
+                        gotoxy(nowx,nowy);
+                        picy--;
+                     }
+                     break;
+        case DOWN  : if(nowy==whereY+longy-1){prxy(45,20,"You can't go there(DOWN)        ");gotoxy(nowx,nowy);}
+                     else{
+                        nowy=nowy+1;
+                        gotoxy(nowx,nowy);
+                        picy++;
+                     }
+                     break;
+        case '1'   : picture[picy][picx]='*';
+                     putch('*');
+                     gotoxy(nowx,nowy);
+                     break;
 
-        case DOWN  : 
+        case '2'   : picture[picy][picx]='0';
+                     putch('0');
+                     gotoxy(nowx,nowy);
+                     break;
 
-        case '1'   :
+        case '3'   : picture[picy][picx]='o';
+                     putch('o');
+                     gotoxy(nowx,nowy);
+                     break;
 
-        case '2'   :
-
-        case '3'   :
-
-        case 'q'   : 
+        case 'q'   : filesave(nowx,nowy);
+                     exit(0);
+                     break;
 
         case 'x'   : exit(0);
-		case 's'   : 
-        case '4'   :
+		case 's'   : filesave(nowx,nowy);
+                     break;
+        case '4'   : picture[picy][picx]=' ';
+                     putch(' ');
+                     gotoxy(nowx,nowy);
+                     break;
+        case 'r'   :  // 그림 초기화 (추후 구현)
 
 
         default    : gotoxy(nowx,nowy);
