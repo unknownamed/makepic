@@ -18,6 +18,65 @@ void gotoxy(int x, int y) {
 
 void textcolor(int color) {
     // Linux에서는 컬러를 ANSI escape code로 처리할 수 있음. 여기서는 무시.
+
+        switch(color){
+        
+        case 9 :  {
+            int RED = 1;////main에 9 제일 작은 숫자 이걸 시작점(ANSI 코드 순서대로) 15(30검정은 배경색이랑 같아서 안보여서 빼고 빨강부터)
+            printf("\033[3%dm", RED);//빨간색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+   
+        case 10 :  {
+            int GREEN = 2;//초록
+            printf("\033[3%dm", GREEN);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+        
+        case 11 :  {
+            int YELLOW = 3;//노랑
+            printf("\033[3%dm", YELLOW);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+
+        case 12 :  {
+            int BLUE = 4;//파랑
+            printf("\033[3%dm", BLUE);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+        
+        case 13 :  {
+            int MAGENTA = 5;//마젠타
+            printf("\033[3%dm", MAGENTA);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+        
+        case 14 :  {
+            int CYAN = 6;//시안
+            printf("\033[3%dm", CYAN);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+        
+        case 15 :  {
+            int WHITE = 7;//하얀색
+            printf("\033[3%dm", WHITE);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+        
+        case 16 :  {   
+            int ORIGIN = 9;//터미널 기본색 설정값
+            printf("\033[3%dm", ORIGIN);//색 적용
+            fflush(stdout);//바로 터미널에 적용(출력시키기)
+            break;
+        }
+    }
 }
 
 int getch(void) {
