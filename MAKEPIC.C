@@ -120,7 +120,7 @@ typedef struct {//한 상태 저장
     char current_char;//문자가 한개씩 바뀌기 때문에 현재문자 하나 저장
 }Record;
 
-Record map_history[100];//배열 저장 앞뒤로 되돌리기 위함, 보통 뒤로가기 앞으로 가기를 수십번씩 사용하지 않음, 변경 전후 기록이 2개씩 세트로 저장 복원을 위해
+Record map_history[100];//배열 저장 앞뒤로 되돌리기 위함, 보통 뒤로가기 앞으로 가기를 수십번씩 사용하지 않음
 int current_history = -1;//배열 번호 0 - 99이므로 -1은 배열에 아무것도 없는것임
 int total_history = 0;//100개까지 다 찼는지 검사할때 사용, 순환 index에서 몇개까지 쓸껀지 계산해서 유효 index 계산에 사용
 int first_history = 0;//제일 먼저 기록되어 제일 오래된 기록 버리기위해 위치 저장, 유효 index 계산에 사용
