@@ -357,11 +357,11 @@ void record_map(int nowx, int nowy, int picx, int picy, char current_char)//make
     map_history[current_history].current_char = current_char;
 }
 
-void undo(void)//뒤로 복원을 하기 위해 이전 이후의 상태를 둘다 저장해야한다. 처음 상태를 알아야 뒤로 갈수가 있다. 처음: 이전(처음 상태), 이후(처음상태) / 바뀜: 이전(처음상태 / 바뀐 이전), 이후 (바뀜), 현재상태 = 바뀜 : 이후(바뀜) -> 처음 : 이후(처음상태) 결론 2칸을 이동해야 전의 결과로 돌아갈수있다.
+void undo(void)//뒤로 복원을 하기 위해 이전 이후의 상태를 둘다 저장해야한다. make 시작시 기록 한번 키로 값이 변경되면 변경후 기록 한번  
 {   
     if (current_history == -1 || current_history == first_history) return;//저장된것이 없거나 이전 상태 없음
 
-    current_history = (current_history + 100 - 2) % 100;//현재상태를 이전상태로 바꿈 index만 조정 -2(2개씩 저장되어서)만 추가, 순환 index라서 음수 나올수도 있음 양수화 추가
+    current_history = (current_history + 100 - 1) % 100;//현재상태를 이전상태로 바꿈 index만 조정 -1만 추가, 순환 index라서 음수 나올수도 있음 양수화 추가
 
     gotoxy(map_history[current_history].current_x, map_history[current_history].current_y);//바뀐 문자 위치
     putch(map_history[current_history].current_char);//문자 이전상태로 바꾸기
@@ -370,13 +370,13 @@ void undo(void)//뒤로 복원을 하기 위해 이전 이후의 상태를 둘�
     picture[map_history[current_history].picture_y][map_history[current_history].picture_x] = map_history[current_history].current_char;//파일로 저장할때 배열을 저장하고 있어야 다시 그릴수 있음
 }   
 
-void redo(void)//앞으로 복원을 하기 위해 이전 이후의 상태를 둘다 저장하여 뒤로 간뒤 앞으로 되돌아가기가 가능해진다.처음: 이전(처음 상태), 이후(처음상태) / 바뀜: 이전(처음상태 / 바뀐 이전), 이후 (바뀜), 현재상태 = 처음 : 이후(처음상태) -> 바뀐 : 이후(바뀜) 결론 2칸을 이동해야 후의 결과로 돌아갈수있다.
+void redo(void)//앞으로 복원을 하기 위해 이전 이후의 상태를 둘다 저장하여 뒤로 간뒤 앞으로 되돌아가기가 가능해진다. make 시작시 기록 한번 키로 값이 변경되면 변경후 기록 한번 
 {   
     if (total_history == 0) return;//저장된것 없음
     int last_history = (first_history + total_history - 1) % 100;//끝기록, 0부터 시작이라서 -1, 총개수가 0이아니라서 음수 안나와서 양수화 불필요
     if (last_history == current_history) return;//이후 상태가 없음 
     
-    current_history = (current_history + 2) % 100;//상태를 이후상태로 바꿈 index만 조정 +2(2개씩 저장되어서)만 추가, 양수화 필요없음 음수가 나올수가 없음 + 2을 해주고 배열 index값 최소는 0이라서 
+    current_history = (current_history + 1) % 100;//상태를 이후상태로 바꿈 index만 조정 +1 추가, 양수화 필요없음 음수가 나올수가 없음 + 2을 해주고 배열 index값 최소는 0이라서 
     
     gotoxy(map_history[current_history].current_x, map_history[current_history].current_y);//바뀐 문자 위치
     putch(map_history[current_history].current_char);//문자 이후상태로 바꾸기
