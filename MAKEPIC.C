@@ -326,7 +326,7 @@ void prxy(int x,int y,char *msg)
 	cprintf("%s",msg);
 }
 
-//make에서 실제 변경이 될경우 변경전 변경후의 상태를 모두 저장하고 그것을 하나의 묶음의 상태로 보아야함 복원할때 변경 후의 상태 1개만 저장하면 뒤로 돌리기가 불가능함
+//make에서 함수 첫 시작시 저장 필요 이후 실제 변경이 될경우만 변경 후 결과 저장 필요
 void record_map(int nowx, int nowy, int picx, int picy, char current_char)//make에서의 nowx, nowy, picx, picy, picture[picx][picy]를 가져와서 현재상태 저장 
 {
     int last_history = (first_history + total_history - 1) % 100;//제일 최신 기록, 0부터 시작이라 -1
