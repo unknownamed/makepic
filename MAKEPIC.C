@@ -120,9 +120,10 @@ typedef struct {//한 상태 저장
     char current_char;//문자가 한개씩 바뀌기 때문에 현재문자 하나 저장
 }Record;
 
-Record map_history[100];//배열 저장 redo undo 보통 수십번씩은 하지않음
+Record map_history[100];//배열 저장 앞뒤로 되돌리기 위함, 보통 뒤로가기 앞으로 가기를 수십번씩 사용하지 않음, 변경 전후 기록이 2개씩 세트로 저장 복원을 위해
 int current_history = -1;//배열 번호 0 - 99이므로 -1은 배열에 아무것도 없는것임
-int total_history = -1;//0-99개까지 다 찼는지 검사할때 0부터 세서 100으로 인덱스 잘못 접근 막으려고
+int total_history = 0;//100개까지 다 찼는지 검사할때 사용, 순환 index에서 몇개까지 쓸껀지 계산해서 유효 index 계산에 사용
+int first_history = 0;//제일 먼저 기록되어 제일 오래된 기록 버리기위해 위치 저장, 유효 index 계산에 사용
 
 void mon(void);
 void make(void);
@@ -325,40 +326,61 @@ void prxy(int x,int y,char *msg)
 	cprintf("%s",msg);
 }
 
-
+//make에서 실제 변경이 될경우 변경전 변경후의 상태를 모두 저장하고 그것을 하나의 묶음의 상태로 보아야함 복원할때 변경 후의 상태 1개만 저장하면 뒤로 돌리기가 불가능함
 void record_map(int nowx, int nowy, int picx, int picy, char current_char)//make에서의 nowx, nowy, picx, picy, picture[picx][picy]를 가져와서 현재상태 저장 
 {
-    //스택이 다찼을때 경우 생각해야함 인덱스 조정, undo이후 변경사항이 생겨 이후 기록들이 무의미해져도 삭제해야함, 추후 구현 필요
+    int last_history = (first_history + total_history - 1) % 100;//제일 최신 기록, 0부터 시작이라 -1
+    int next_history = (current_history + 1) % 100;//스택 내의 기록 위치 계산(최대범위 넘어갈 경우 대비)
+    
+    //기록이 하나도 없을때 방지 바꿀필요도 없고 계산도 안맞음
+    if (total_history > 0 && current_history != last_history){//현재 상태가 제일 최신상태가 아닐때 - undo를 했을때, 기록은 바뀐게 있을때 record_map호출함, undo하고 다른 조작이 들어갔다는 의미
+        int num_history = (current_history - first_history + 100) % 100 + 1;//처음 기록부터 현재 기록까지의 개수, 차이값이 음수일수 있어서 양수화 이후 + 1해서 개수구함
+        total_history = num_history + 1;//total_history의 개수 이후로는 무시하여 쓸모없어진 이후 기록 삭제 효과를 냄, 현재 변경된 상태도 저장해서 총기록수 증가
+    }
 
-    current_history++;//현재 히스토리가 추가되어 현재 히스토리 위치 올라감
-    total_history++;//현재 히스토리 하나 추가되어 총 히스토리 개수 올라감
-    map_history[current_history].current_x = nowx;//현재 새로 추가된 기록이기에 전체 기록에 현재기록을 추가한다.
+    else {//기록 저장
+        if (total_history == 100){//스택이 꽉 찼을때 제일 오래된 기록을 삭제해야함, 2번째로 오래된 기록이 제일 오래된 기록으로 갱신됨
+            first_history = (first_history + 1) % 100;
+        } 
+    
+        else if (total_history < 100){
+            total_history++;//꽉 안찼으면 기록 추가
+        }
+    }
+    
+    current_history = next_history;//현재 상태를 기록할 곳의 인덱스
+
+    map_history[current_history].current_x = nowx;//현재 상태 기록, undo이후 새롭게 변경하여 현재 상태를 다시 저장해줘야함
     map_history[current_history].current_y = nowy;
     map_history[current_history].picture_x = picx;
     map_history[current_history].picture_y = picy;
     map_history[current_history].current_char = current_char;
 }
 
-void undo(void)
+void undo(void)//뒤로 복원을 하기 위해 이전 이후의 상태를 둘다 저장해야한다. 처음 상태를 알아야 뒤로 갈수가 있다. 처음: 이전(처음 상태), 이후(처음상태) / 바뀜: 이전(처음상태 / 바뀐 이전), 이후 (바뀜), 현재상태 = 바뀜 : 이후(바뀜) -> 처음 : 이후(처음상태) 결론 2칸을 이동해야 전의 결과로 돌아갈수있다.
 {   
-    if (current_history <= 0) return;// 이전 상태 없음
+    if (current_history == -1 || current_history == first_history) return;//저장된것이 없거나 이전 상태 없음
 
-    current_history--;//상태를 이전상태로 바꿈 index만 조정
+    current_history = (current_history + 100 - 2) % 100;//현재상태를 이전상태로 바꿈 index만 조정 -2(2개씩 저장되어서)만 추가, 순환 index라서 음수 나올수도 있음 양수화 추가
 
-    gotoxy(map_history[current_history].current_x, map_history[current_history].current_y);//커서위치 이전상태
-    putch(map_history[current_history].current_char);//문자 이전상태
+    gotoxy(map_history[current_history].current_x, map_history[current_history].current_y);//바뀐 문자 위치
+    putch(map_history[current_history].current_char);//문자 이전상태로 바꾸기
+    gotoxy(map_history[current_history].current_x, map_history[current_history].current_y);//커서가 문자를 복원하면서 다시 우로 한칸 이동해서 다시 원상복구 시킴 이전 커서 위치
  
     picture[map_history[current_history].picture_y][map_history[current_history].picture_x] = map_history[current_history].current_char;//파일로 저장할때 배열을 저장하고 있어야 다시 그릴수 있음
 }   
 
-void redo(void)
+void redo(void)//앞으로 복원을 하기 위해 이전 이후의 상태를 둘다 저장하여 뒤로 간뒤 앞으로 되돌아가기가 가능해진다.처음: 이전(처음 상태), 이후(처음상태) / 바뀜: 이전(처음상태 / 바뀐 이전), 이후 (바뀜), 현재상태 = 처음 : 이후(처음상태) -> 바뀐 : 이후(바뀜) 결론 2칸을 이동해야 후의 결과로 돌아갈수있다.
 {   
-    if (current_history == total_history) return;// 이후 상태 없음
+    if (total_history == 0) return;//저장된것 없음
+    int last_history = (first_history + total_history - 1) % 100;//끝기록, 0부터 시작이라서 -1, 총개수가 0이아니라서 음수 안나와서 양수화 불필요
+    if (last_history == current_history) return;//이후 상태가 없음 
     
-    current_history++;//상태를 이후상태로 바꿈 index만 조정
-
-    gotoxy(map_history[current_history].current_x, map_history[current_history].current_y);//커서위치 이후상태
-    putch(map_history[current_history].current_char);//문자 이후상태
+    current_history = (current_history + 2) % 100;//상태를 이후상태로 바꿈 index만 조정 +2(2개씩 저장되어서)만 추가, 양수화 필요없음 음수가 나올수가 없음 + 2을 해주고 배열 index값 최소는 0이라서 
+    
+    gotoxy(map_history[current_history].current_x, map_history[current_history].current_y);//바뀐 문자 위치
+    putch(map_history[current_history].current_char);//문자 이후상태로 바꾸기
+    gotoxy(map_history[current_history].current_x, map_history[current_history].current_y);//커서가 문자를 복원하면서 다시 우로 한칸 이동해서 다시 원상복구 시킴 이후 커서 위치
 
     picture[map_history[current_history].picture_y][map_history[current_history].picture_x] = map_history[current_history].current_char;//파일로 저장할때 배열을 저장하고 있어야 다시 그릴수 있음
 }
