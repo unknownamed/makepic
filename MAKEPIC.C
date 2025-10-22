@@ -112,6 +112,17 @@ void cprintf(const char *format, ...) {
 #define UP 'w'      // 위쪽 화살표 대신 'w' 사용
 #define DOWN 'z'    // 아래쪽 화살표 대신 'z' 사용
 
+typedef struct {//한 상태 저장
+    int picture_x;//배열 위치까지 앞뒤로 되돌리기 위해
+    int picture_y;//배열 위치까지 앞뒤로 되돌리기 위해
+    int current_x;//커서 위치까지 앞뒤로 되돌리기 위해
+    int current_y;//커서 위치까지 앞뒤로 되돌리기 위해
+    char current_char;//문자가 한개씩 바뀌기 때문에 현재문자 하나 저장
+}Record;
+
+Record map_history[100];//배열 저장 redo undo 보통 수십번씩은 하지않음
+int current_history = -1;//배열 번호 0 - 99이므로 -1은 배열에 아무것도 없는것임
+int total_history = -1;//0-99개까지 다 찼는지 검사할때 0부터 세서 100으로 인덱스 잘못 접근 막으려고
 
 void mon(void);
 void make(void);
@@ -120,6 +131,9 @@ void filewrite1(void);
 void filewrite2(void);
 void prxy(int x,int y,char *msg);
 void cls(void);
+void record_map(int nowx, int nowy, int picx, int picy, char current_char);//추가 기능 구현 : 앞/뒤로 되돌리기 위한 맵의 정보를 저장, 처음 시작되었을때 초기값 ' '
+void undo(void);//추가 기능 구현 : 뒤로 되돌리기 기능
+void redo(void);//추가 기능 구현 : 앞으로 되돌리기 기능
 
 char picture[25][25]=
    {{' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
@@ -309,4 +323,42 @@ void prxy(int x,int y,char *msg)
 {
     gotoxy(x,y);
 	cprintf("%s",msg);
+}
+
+
+void record_map(int nowx, int nowy, int picx, int picy, char current_char)//make에서의 nowx, nowy, picx, picy, picture[picx][picy]를 가져와서 현재상태 저장 
+{
+    //스택이 다찼을때 경우 생각해야함 인덱스 조정, undo이후 변경사항이 생겨 이후 기록들이 무의미해져도 삭제해야함, 추후 구현 필요
+
+    current_history++;//현재 히스토리가 추가되어 현재 히스토리 위치 올라감
+    total_history++;//현재 히스토리 하나 추가되어 총 히스토리 개수 올라감
+    map_history[current_history].current_x = nowx;//현재 새로 추가된 기록이기에 전체 기록에 현재기록을 추가한다.
+    map_history[current_history].current_y = nowy;
+    map_history[current_history].picture_x = picx;
+    map_history[current_history].picture_y = picy;
+    map_history[current_history].current_char = current_char;
+}
+
+void undo(void)
+{   
+    if (current_history <= 0) return;// 이전 상태 없음
+
+    current_history--;//상태를 이전상태로 바꿈 index만 조정
+
+    gotoxy(map_history[current_history].current_x, map_history[current_history].current_y);//커서위치 이전상태
+    putch(map_history[current_history].current_char);//문자 이전상태
+ 
+    picture[map_history[current_history].picture_y][map_history[current_history].picture_x] = map_history[current_history].current_char;//파일로 저장할때 배열을 저장하고 있어야 다시 그릴수 있음
+}   
+
+void redo(void)
+{   
+    if (current_history == total_history) return;// 이후 상태 없음
+    
+    current_history++;//상태를 이후상태로 바꿈 index만 조정
+
+    gotoxy(map_history[current_history].current_x, map_history[current_history].current_y);//커서위치 이후상태
+    putch(map_history[current_history].current_char);//문자 이후상태
+
+    picture[map_history[current_history].picture_y][map_history[current_history].picture_x] = map_history[current_history].current_char;//파일로 저장할때 배열을 저장하고 있어야 다시 그릴수 있음
 }
