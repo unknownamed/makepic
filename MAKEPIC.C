@@ -136,47 +136,58 @@ void make()
                      break;
         case UP    : if(nowy==whereY){prxy(45,20,"You can't go there(UP)          ");gotoxy(nowx,nowy);}
                      else{
-                        nowy=nowy-1;
-                        gotoxy(nowx,nowy);
-                        picy--;
+                        nowy=nowy-1;              // 현재 커서 위치 -1
+                        gotoxy(nowx,nowy);        // 현재 커서 위치 -1 로 커서 이동
+                        picy--;                   // 배열 위치 이동 (위로)
                      }
                      break;
         case DOWN  : if(nowy==whereY+longy-1){prxy(45,20,"You can't go there(DOWN)        ");gotoxy(nowx,nowy);}
                      else{
-                        nowy=nowy+1;
-                        gotoxy(nowx,nowy);
-                        picy++;
+                        nowy=nowy+1;              // 현재 커서 위치 +1
+                        gotoxy(nowx,nowy);        // 현재 커서 위치 +1 로 커서 이동
+                        picy++;                   // 배열 위치 이동 (아래로)
                      }
                      break;
-        case '1'   : picture[picy][picx]='*';
-                     putch('*');
-                     gotoxy(nowx,nowy);
+        case '1'   : picture[picy][picx]='*';     // 배열에 저장
+                     putch('*');                  // 터미널에 '*' 표시
+                     gotoxy(nowx,nowy);           // '*' 입력으로 밀려난 커서 원 위치
                      break;
 
-        case '2'   : picture[picy][picx]='0';
-                     putch('0');
-                     gotoxy(nowx,nowy);
+        case '2'   : picture[picy][picx]='0';     // 배열에 저장
+                     putch('0');                  // 터미널에 '0' 표시
+                     gotoxy(nowx,nowy);           // '0' 입력으로 밀려난 커서 원 위치
                      break;
 
-        case '3'   : picture[picy][picx]='o';
-                     putch('o');
-                     gotoxy(nowx,nowy);
+        case '3'   : picture[picy][picx]='o';     // 배열에 저장
+                     putch('o');                  // 터미널에 'o' 표시
+                     gotoxy(nowx,nowy);           // 'o' 입력으로 밀려난 커서 원 위치
                      break;
 
-        case 'q'   : filesave(nowx,nowy);
+        case 'q'   : filesave(nowx,nowy);         // 파일 저장 후 종료
                      exit(0);
                      break;
 
         case 'x'   : exit(0);
-		case 's'   : filesave(nowx,nowy);
+		case 's'   : filesave(nowx,nowy);         // 파일 저장
                      break;
-        case '4'   : picture[picy][picx]=' ';
-                     putch(' ');
-                     gotoxy(nowx,nowy);
+        case '4'   : picture[picy][picx]=' ';     // 배열에 저장
+                     putch(' ');                  // 터미널에 공백 표시
+                     gotoxy(nowx,nowy);           // 공백 입력으로 밀려난 커서 원 위치
                      break;
-        case 'r'   :  // 그림 초기화 (추후 구현)
-
-
+        // 그림 초기화 기능 추가
+        case 'r'   : for(int y=0; y<longy; y++){
+                         for(int x=0; x<longx; x++){
+                             picture[y][x]=' ';       // picture 배열 모두 공백으로 초기화
+                         }
+                     }
+                     cls();                           // 화면 클리어
+                     mon();                           // 메뉴와 격자 다시 그리기
+                     // 좌표 초기화 (처음 위치로 돌림)
+                     nowx=whereX-1;
+                     nowy=whereY;
+                     picx=0, picy=0;
+                     gotoxy(nowx, nowy);              // 커서 처음 위치로 이동
+                     break;
         default    : gotoxy(nowx,nowy);
                      /*putch(go);*/
                      break;
