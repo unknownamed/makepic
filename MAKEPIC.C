@@ -216,7 +216,7 @@ void filewrite2()
             //첫중괄호부터 마지막 중괄호를 제외한 부분의 줄바꿈을 넣는다.
             if(tempx==0) putc('\n', fp);
             //파일포인터에 picture[tempy][tempx]를 출력한다.
-            putc(picture[tempy][tempx], fp)
+            putc(picture[tempy][tempx], fp);
             //마지막 중괄호가 전에 줄바꿈을 넣는다.
             if(tempx == longx-1 && tempy == longy-1) putc('\n', fp);
         }
