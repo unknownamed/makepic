@@ -225,6 +225,12 @@ void mon() /* 메뉴 화면 출력 */
     for(x=whereX;x<myx;x=x+2)
     {
         /* 복구 */ 
+		for (y= whereY; y<myy; y++){ //행 반복:whereY에서 시작해서 myy-1까지 출력
+			for(x= whereX; x<myx; x+=2){ //칸 간격 확보하기 위해 2칸씩 이동
+				gotoxy(x,y); //현재 출력할 위치로 커서를 옮김
+				putchar(','); // 각 칸을 ','문자로 표시
+				}
+		}
     }
          textcolor(11);
  	prxy(48,5,"--- M E N U ---");
@@ -251,3 +257,4 @@ void prxy(int x,int y,char *msg)
     gotoxy(x,y);
 	cprintf("%s",msg);
 }
+
