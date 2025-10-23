@@ -175,7 +175,7 @@ void filesave(int nowx,int nowy)
 void filewrite1()
 {
      FILE *fp;
-     char filename[10],buff[20],buff2[100];
+     char filename[10],buff[20];//,buff2[100]; 불필요하여 주석처리 했습니다.
      int tempx,tempy;
      prxy(45,22,"File Name:");
      scanf("%s",filename);
@@ -186,7 +186,12 @@ void filewrite1()
      {
         for(tempx=0;tempx<longx;tempx++)
         {
-            /* 복구 */
+            //첫중괄호부터 마지막 중괄호를 제외한 부분의 줄바꿈을 넣는다.
+            if(tempx==0) putc('\n', fp);
+            //파일포인터에 picture[tempy][tempx]와 그걸 감싼 '(작은 따옴표)를 출력한다.
+            fprintf(fp, "'%C'", picture[tempy][tempx]);
+            //마지막 중괄호가 전에 줄바꿈을 넣는다.
+            if(tempx == longx-1 && tempy == longy-1) putc('\n', fp);
         }
      }
      putc('}',fp);putc(';',fp);
@@ -197,7 +202,7 @@ void filewrite1()
 void filewrite2()
 {
      FILE *fp;
-     char filename[10],buff[20],buff2[100];
+     char filename[10],buff[20];//,buff2[100]; 불필요하여 주석처리 했습니다.
      int tempx,tempy;
      prxy(45,22,"File Name:");
      scanf("%s",filename);
@@ -208,7 +213,12 @@ void filewrite2()
      {
         for(tempx=0;tempx<longx;tempx++)
         {
-            /* 복구 */
+            //첫중괄호부터 마지막 중괄호를 제외한 부분의 줄바꿈을 넣는다.
+            if(tempx==0) putc('\n', fp);
+            //파일포인터에 picture[tempy][tempx]를 출력한다.
+            putc(picture[tempy][tempx], fp)
+            //마지막 중괄호가 전에 줄바꿈을 넣는다.
+            if(tempx == longx-1 && tempy == longy-1) putc('\n', fp);
         }
      }
      putc('}',fp);putc(';',fp);
