@@ -227,7 +227,7 @@ void make()
                      }
                      break;
 
-        case '1'   :if(picture[picy][picx] != '*'){//원래 찍혀있던 문자가 입력된 문자랑 같을때는 변경하지 않음 다르면 실제로 변한것임
+        case '1'   : if(picture[picy][picx] != '*'){//원래 찍혀있던 문자가 입력된 문자랑 같을때는 변경하지 않음 다르면 실제로 변한것임
                         char prev_char = picture[picy][picx];//변경 이전 문자 저장 undo를 위해
                         picture[picy][picx]='*';     // 배열에 저장
                         putch('*');                  // 터미널에 '*' 표시
@@ -236,7 +236,7 @@ void make()
                     } 
                      break;
 
-        case '2'   :if(picture[picy][picx] != '0'){//원래 찍혀있던 문자가 입력된 문자랑 같을때는 변경하지 않음 다르면 실제로 변한것임
+        case '2'   : if(picture[picy][picx] != '0'){//원래 찍혀있던 문자가 입력된 문자랑 같을때는 변경하지 않음 다르면 실제로 변한것임
                         char prev_char = picture[picy][picx];//변경 이전 문자 저장 undo를 위해
                         picture[picy][picx]='0';     // 배열에 저장
                         putch('0');                  // 터미널에 '0' 표시
@@ -245,7 +245,7 @@ void make()
                     }  
                      break;
 
-        case '3'   :if(picture[picy][picx] != 'o'){//원래 찍혀있던 문자가 입력된 문자랑 같을때는 변경하지 않음 다르면 실제로 변한것임
+        case '3'   : if(picture[picy][picx] != 'o'){//원래 찍혀있던 문자가 입력된 문자랑 같을때는 변경하지 않음 다르면 실제로 변한것임
                         char prev_char = picture[picy][picx];//변경 이전 문자 저장 undo를 위해
                         picture[picy][picx]='o';     // 배열에 저장
                         putch('o');                  // 터미널에 'o' 표시
@@ -254,7 +254,7 @@ void make()
                     }   
                      break;
         
-        case '4'   :if(picture[picy][picx] != ' '){//원래 찍혀있던 문자가 입력된 문자랑 같을때는 변경하지 않음 다르면 실제로 변한것임
+        case '4'   : if(picture[picy][picx] != ' '){//원래 찍혀있던 문자가 입력된 문자랑 같을때는 변경하지 않음 다르면 실제로 변한것임
                         char prev_char = picture[picy][picx];//변경 이전 문자 저장 undo를 위해
                         picture[picy][picx]=' ';     // 배열에 저장
                         putch(' ');                  // 터미널에 ' ' 표시
@@ -270,7 +270,7 @@ void make()
         case 'x'   : exit(0);
                      break;
         
-                     case 's'   : filesave(nowx,nowy);         // 파일 저장
+        case 's'   : filesave(nowx,nowy);         // 파일 저장
                      break;
         
         // 그림 초기화 기능 추가
