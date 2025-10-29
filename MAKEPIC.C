@@ -178,8 +178,24 @@ int main()
 	textcolor(11);
 	prxy(45,10,"How many count for x(1~20):");
 	scanf("%d",&longx);
+    // 입력 유효성 검사 추가 (longx)
+    while(longx < 1 || longx > 20){
+        textcolor(9);
+        prxy(45,12,"Invalid! Enter 1~20");
+        textcolor(11);
+        prxy(45,10,"How many count for x(1~20): ");
+        scanf("%d",&longx);
+    }
     prxy(45,11,"How many count for y(1~20):");
 	scanf("%d",&longy);
+    // 입력 유효성 검사 추가 (longy)
+    while(longy < 1 || longy > 20){
+        textcolor(9);
+        prxy(45,12,"Invalid! Enter 1~20");
+        textcolor(11);
+        prxy(45,11,"How many count for y(1~20): ");
+        scanf("%d",&longy);
+    }
     /*lastxy=longx*longy;*/
     textcolor(15);
     cls();
