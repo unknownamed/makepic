@@ -297,11 +297,11 @@ void make()
                      }
                      cls();                           // 화면 클리어
                      mon();                           // 메뉴와 격자 다시 그리기
-                     // undo/redo 기록 초기화
+                     // 기록 초기화
                      current_history = -1;
                      total_history = 0;
                      first_history = 0;
-                     // 좌표 초기화 (처음 위치로 돌림)
+                     // 좌표 초기화
                      nowx=whereX-1;
                      nowy=whereY;
                      picx=0, picy=0;
