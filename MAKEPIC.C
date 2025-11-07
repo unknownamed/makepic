@@ -348,14 +348,16 @@ void make()
                 
                 // 현재 위치 삭제 (공백으로 변경)
                 picture[picy][picx] = ' ';
-                gotoxy(nowx, nowy);
                 putch(' ');
+                gotoxy(nowx, nowy);
 
                 // 백스페이스 동작: 커서 이동
                 if(nowx > whereX-1){
                     nowx = nowx - 2;
                     picx--;
                     gotoxy(nowx, nowy);
+                    // undo/redo 를 위해 삭제된 위치 기록
+                    record_map(deleted_x, deleted_y, deleted_picx, deleted_picy, prev, ' ');
                 } else if(nowy > whereY){
                     // 맨 왼쪽이면 위 줄의 끝으로 이동 (맨 위쪽이 아닌 겨우)
                     nowy--;
@@ -363,14 +365,14 @@ void make()
                     nowx = whereX - 1 + (longx - 1) * 2;
                     picx = longx - 1;
                     gotoxy(nowx, nowy);
+                    // undo/redo 를 위해 삭제된 위치 기록
+                    record_map(deleted_x, deleted_y, deleted_picx, deleted_picy, prev, ' ');
                 } else {
                     // 맨 왼쪽 위의 경우 이동 X
                     gotoxy(nowx, nowy);
-                    prxy(45, 20, "Cannot delete (at start)      ");
+                    prxy(45, 20, "At start position      ");
                     gotoxy(nowx, nowy);
                 }
-                // undo/redo 를 위해 삭제된 위치 기록
-                record_map(deleted_x, deleted_y, deleted_picx, deleted_picy, prev, ' ');
                 break;
             }
 
