@@ -537,7 +537,7 @@ Record undo()//뒤로 복원을 하기 위해 이전 이후의 상태를 둘다 
 
     current_history = (current_history + 100 - 1) % 100;//현재상태를 이전상태로 바꿈 index만 조정 -1만 추가, 순환 index라서 음수 나올수도 있음 양수화 추가
 
-    return map_history[current_history];//전역변수의 실제값처럼 make내부의 값도 실제값과 같이 업데이트하려고
+    return map_history[current_history+1];//전역변수의 실제값처럼 make내부의 값도 실제값과 같이 업데이트하려고
 }   
 
 Record redo()//앞으로 복원을 하기 위해 이전 이후의 상태를 둘다 저장하여 뒤로 간뒤 앞으로 되돌아가기가 가능해진다. make 시작시 기록 한번 키로 값이 변경되면 변경후 기록 한번 
