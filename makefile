@@ -11,7 +11,7 @@ all: $(TARGET)
 
 # 컴파일 규칙
 $(TARGET): $(SRC)
-	$(CC) $(CFLAGS) -o $(TARGET) $(SRC)
+	$(CC) $(CFLAGS) -x c -o $(TARGET) $(SRC)
 
 # 실행
 run: $(TARGET)
