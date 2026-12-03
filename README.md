@@ -4,7 +4,7 @@
 
 1·2·3으로 별표와 원을 놓고, 4로 칸을 비웁니다. 잘못 놓았으면 소문자 `j`로 이전 문자와 위치를 복원하고 `k`로 다시 적용합니다. 완성한 그림은 파일로 저장할 수 있습니다.
 
-<a href="https://cdn.jsdelivr.net/gh/unknownamed/makepic@5b991e8a059d8860a5f1d40bea1a75bce9be1fe1/docs/demo/walkthrough.mp4"><img src="docs/demo/walkthrough.gif" width="700" alt="Ubuntu에서 직접 빌드하고 조작한 터미널 · 8×5 도화지, 문자 배치, 실행 취소와 다시 실행"></a>
+<img src="docs/demo/walkthrough.gif" width="700" alt="Ubuntu에서 직접 빌드하고 조작한 터미널 · 8×5 도화지, 문자 배치, 실행 취소와 다시 실행">
 
 [시연 영상 재생 · MP4](https://cdn.jsdelivr.net/gh/unknownamed/makepic@5b991e8a059d8860a5f1d40bea1a75bce9be1fe1/docs/demo/walkthrough.mp4) · Ubuntu에서 직접 빌드하고 조작한 터미널 · 8×5 도화지, 문자 배치, 실행 취소와 다시 실행
 
