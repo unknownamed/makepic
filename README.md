@@ -4,7 +4,7 @@
 
 <img src="docs/demo/walkthrough.gif" width="700" alt="터미널에서 12x7 도화지에 웃는 얼굴을 그리고 실행 취소·다시 실행 후 파일로 저장하는 시연">
 
-[시연 영상 재생 · MP4](https://cdn.jsdelivr.net/gh/unknownamed/makepic@5b991e8a059d8860a5f1d40bea1a75bce9be1fe1/docs/demo/walkthrough.mp4)
+[시연 영상 재생 · MP4](https://cdn.jsdelivr.net/gh/unknownamed/makepic@ed17fa9624d5b0d11b60f4f6c69711ea22bc2268/docs/demo/walkthrough.mp4)
 
 위 시연은 WSL Ubuntu에서 12×7 도화지에 웃는 얼굴을 그리고, `j`(실행 취소)와 `k`(다시 실행)를 세 번씩 누른 뒤 `s`로 `smile.txt`에 저장해 내용을 확인한 것입니다. 아래는 8×5 도화지에서 같은 칸을 `o`로 덮어쓰고 실행 취소·다시 실행을 눌러 본 도화지 부분의 실제 출력입니다.
 
